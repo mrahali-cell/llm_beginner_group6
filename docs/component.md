@@ -61,10 +61,15 @@ chain-of-thought variants arrive at L04; L01 records the first zero-shot run.
 | Few-shot | — | — | — | *(L04)* |
 | Chain-of-thought | — | — | — | *(L04)* |
 
-**First run (L01).** Produced by `evals/run_first_eval.py`. Replace the line
-below with the block the script prints, so the figure carries its four facts:
+**First run (L01).** Zero-shot, label only, with its four facts:
 
 > model: `openai/gpt-4o-mini` · date: `2026-11-01` · parameters: `temperature=0, max_tokens=20` · test file: `evals/test_cases.csv` · cases: 10 · error rate: `0%`
+
+**Structured run (L02).** The ten cases through `src/llm.py` (JSON mode +
+Pydantic validation). Produced by `evals/run_first_eval.py`; paste the block the
+script prints over the line below, and commit `runs/calls.csv`:
+
+> model: `<model>` · date: `<YYYY-MM-DD>` · parameters: `temperature=0, max_tokens=200` · test file: `evals/test_cases.csv` · cases: 10 · error rate: `<..%>` · re-prompts: `<n>` · gave up: `<n>` · run cost: `<$..>`
 
 ## Deployment recommendation
 

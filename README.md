@@ -50,15 +50,17 @@ teaching team. Review and merge them like any other change.
 
 ## Your API key
 
-**Each of you has your own Anthropic key, with a spending limit.** It is
-personal: it never goes in this repository, in a notebook, in a screenshot or in
-a chat message.
+**Each of you has your own OpenRouter key (it starts with `sk-or-…`), with a
+spending limit.** It is personal: it never goes in this repository, in a
+notebook, in a screenshot or in a chat message, and never a teammate's.
 
 - Keep it in a `.env` file, which `.gitignore` already excludes, and copy the
-  variable names from `.env.example`.
-- **If a key reaches GitHub, even for a minute, tell the teaching team at once**
-  so it can be revoked. Deleting the commit does not help: the key has already
-  been copied.
+  variable names from `.env.example` (`OPENROUTER_API_KEY`).
+- The code reads it from the environment: `src/llm.py` creates the client with
+  no key written in the code.
+- **If a key reaches GitHub, even for a minute, tell the school coordinator at
+  once** so it can be revoked. Deleting the commit does not help: the key has
+  already been copied.
 
 ## Layout
 
