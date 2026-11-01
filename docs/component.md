@@ -64,7 +64,7 @@ chain-of-thought variants arrive at L04; L01 records the first zero-shot run.
 **First run (L01).** Produced by `evals/run_first_eval.py`. Replace the line
 below with the block the script prints, so the figure carries its four facts:
 
-> model: `<model>` · date: `<YYYY-MM-DD>` · parameters: `temperature=0, max_tokens=20` · test file: `evals/test_cases.csv` · cases: 10 · error rate: `<..%>`
+> model: `openai/gpt-4o-mini` · date: `2026-11-01` · parameters: `temperature=0, max_tokens=20` · test file: `evals/test_cases.csv` · cases: 10 · error rate: `0%`
 
 ## Deployment recommendation
 
