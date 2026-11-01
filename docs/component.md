@@ -48,17 +48,23 @@ gets exactly one label.
 |---|---|
 | Input | The free text of one support ticket (the message body; subject line if present). |
 | Output | Exactly one category label from the six above, as a lowercase slug. |
-| Data used | `evals/test_cases.jsonl` — 10 hand-written, human-labelled cases (L01). The company's 120 labelled tickets become the golden set at L04; file, version and checksum recorded there. |
+| Data used | `evals/test_cases.csv` — 10 cases, each answer written by one member and checked by another (L01). The company's 120 labelled tickets become the golden set at L04; file, version and checksum recorded there. |
 
 ## Strategies compared
 
-Zero-shot, few-shot and chain-of-thought on the same 30 test cases (L04).
+Zero-shot, few-shot and chain-of-thought on the same test cases. The few-shot and
+chain-of-thought variants arrive at L04; L01 records the first zero-shot run.
 
 | Strategy | Error rate | Cost per 1,000 calls | Latency | Prompt file |
 |---|---|---|---|---|
-| Zero-shot | — | — | — | `prompts/route_zero_shot.md` |
+| Zero-shot | *(fill from first run)* | — (L04) | — (L04) | `prompts/route_zero_shot.md` |
 | Few-shot | — | — | — | *(L04)* |
 | Chain-of-thought | — | — | — | *(L04)* |
+
+**First run (L01).** Produced by `evals/run_first_eval.py`. Replace the line
+below with the block the script prints, so the figure carries its four facts:
+
+> model: `<model>` · date: `<YYYY-MM-DD>` · parameters: `temperature=0, max_tokens=20` · test file: `evals/test_cases.csv` · cases: 10 · error rate: `<..%>`
 
 ## Deployment recommendation
 
