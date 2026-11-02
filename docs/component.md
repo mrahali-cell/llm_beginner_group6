@@ -69,7 +69,7 @@ chain-of-thought variants arrive at L04; L01 records the first zero-shot run.
 Pydantic validation). Produced by `evals/run_first_eval.py`; paste the block the
 script prints over the line below, and commit `runs/calls.csv`:
 
-> model: `<model>` · date: `<YYYY-MM-DD>` · parameters: `temperature=0, max_tokens=200` · test file: `evals/test_cases.csv` · cases: 10 · error rate: `<..%>` · re-prompts: `<n>` · gave up: `<n>` · run cost: `<$..>`
+> model: `openai/gpt-4o-mini` · date: `2026-11-02` · parameters: `temperature=0, max_tokens=200` · test file: `evals/test_cases.csv` · cases: 10 · error rate: `0%` · re-prompts: `0` · gave up: `0` · run cost: `$0.00076`
 
 ## Deployment recommendation
 

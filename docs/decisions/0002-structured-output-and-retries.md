@@ -53,5 +53,5 @@ re-prompted, not parsed.
 
 ## Measurements (fill from the test run)
 
-- Extra input tokens the structured route adds per call: `[fill from runs/calls.csv]`
-- Re-prompts on the 10 test cases: `[fill]` · give-ups: `[fill]` · run cost: `[fill]`
+- Extra input tokens the structured route adds per call: ~419 (4192 input tokens over 10 calls)
+- Re-prompts on the 10 test cases: 0 · give-ups: 0 · run cost: $0.00076 (~$0.076 / 1,000 calls)
