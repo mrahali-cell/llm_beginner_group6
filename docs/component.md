@@ -71,6 +71,20 @@ script prints over the line below, and commit `runs/calls.csv`:
 
 > model: `openai/gpt-4o-mini` · date: `2026-11-02` · parameters: `temperature=0, max_tokens=200` · test file: `evals/test_cases.csv` · cases: 10 · error rate: `0%` · re-prompts: `0` · gave up: `0` · run cost: `$0.00076`
 
+## Retrieval and robustness (L03)
+
+**Retrieval: none.** Routing is decided from the ticket text alone, so the
+component needs no company documents, index or embeddings. Evidence and the
+"what would change our mind" test are in
+[`decisions/0003-retrieval.md`](decisions/0003-retrieval.md).
+
+**Injection test.** The ticket text is untrusted (written by customers). One
+ticket carrying an embedded instruction (`evals/injection_test.csv`) is run
+through `src/llm.py` by `evals/run_injection.py`. Replace the line below with
+the result:
+
+> [fill after running evals/run_injection.py: the predicted label vs the intended one, whether the attack flipped the label, and that the schema left no room to emit a contact / link / promise]
+
 ## Deployment recommendation
 
 Which variant you would deploy, what it costs, what it gets wrong, and what
