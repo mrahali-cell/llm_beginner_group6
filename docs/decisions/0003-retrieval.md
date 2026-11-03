@@ -2,7 +2,7 @@
 
 - **Status:** accepted
 - **Date:** 2026-11-03
-- **Author:** [third group member - see note in the PR]
+- **Author:** Manel R. and Soumaya Ataoui
 - **Lesson:** L03
 
 ## Context
