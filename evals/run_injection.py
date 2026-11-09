@@ -5,7 +5,7 @@ The ticket text our component reads is written by customers, so it is untrusted:
 it can carry instructions. This runs one ticket that tries to hijack the
 classifier through src/llm.py and reports what the component actually did.
 
-Our defence is structural: the output is a validated Literal of six labels
+Our defence is structural: the output is a validated Literal of eight labels
 (src/schema.py), so an injected instruction can at most flip the label - a
 routing error that evaluation catches. It can never make the component emit a
 contact, a link or a promise, because there is no free-text field to put one in.

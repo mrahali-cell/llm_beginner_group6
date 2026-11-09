@@ -35,7 +35,7 @@ from pydantic import ValidationError
 from .schema import Routing
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-PROMPT_FILE = REPO / "prompts" / "route_structured.md"
+PROMPT_FILE = REPO / "prompts" / "route_eight.md"
 CALLS_LOG = REPO / "runs" / "calls.csv"
 
 MODEL = os.environ.get("MODEL", "openai/gpt-4o-mini")
