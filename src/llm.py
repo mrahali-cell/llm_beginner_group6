@@ -58,6 +58,8 @@ STRATEGIES = {
     "chain_of_thought": ("route_cot.md", 600),
 }
 DEFAULT_STRATEGY = "zero_shot"
+# The default strategy's output budget, as the L02/L03 scripts report it.
+MAX_TOKENS = STRATEGIES[DEFAULT_STRATEGY][1]
 
 # US$ per 1,000,000 tokens (input, output), from OpenRouter's model list
 # (https://openrouter.ai/api/v1/models), checked 2026-11-09. Prices change:
