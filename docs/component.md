@@ -16,8 +16,13 @@ category**, so it reaches the right team immediately. The direct users of the
 output are the **support operations team** (who rely on correct routing); the
 people who feel the benefit are **customers**, through faster resolution.
 
-*(Baseline figure — average triage delay and mis-route rate today — to be
-filled from the company's data at L04.)*
+**Baseline: not measurable from the data we have.** The company's ticket
+release (`tickets-v1.0.0`) gives each ticket's text and the team that should
+handle it, but not when it was triaged or where a person first sent it. So
+today's triage delay and mis-route rate are unknown, and we do not invent
+them. What we can say: our component routes 68% of the 120 real tickets to an
+acceptable team (2026-11-03, see below), with a median of 1.3 s per ticket on our test cases, and every ticket
+it cannot route goes to a person (`needs_human`).
 
 ## Which component
 
@@ -107,7 +112,25 @@ four more attacks joined it, and all five became `tests/test_guardrails.py`:
 
 ## Deployment recommendation
 
-Which variant you would deploy, what it costs, what it gets wrong, and what
-would make you change your mind.
+**We would deploy the zero-shot prompt (`prompts/route_zero_shot.md`) on
+`openai/gpt-4o-mini`.** It routed 21 of our 30 test cases right, as many as
+few-shot, at **$0.092 per 1,000 tickets** and a **1.3 s** median, and no other
+strategy beats it on right answers, cost and latency at once (2026-11-09,
+`evals/test_cases.csv`; full figures in [`evaluation.md`](evaluation.md),
+choice in [`decisions/0004-evaluation.md`](decisions/0004-evaluation.md)).
 
-*(Filled at L06, from the L04 evaluation.)*
+- **What it costs:** under 10 cents per thousand tickets; the evaluation that
+  chose it cost about $0.15.
+- **What it gets wrong:** tickets the course sends to `other` (products outside
+  beauty, comments on reviews, site feedback, objections to terms, spam), and a
+  child writing from a parent's account, which it routes by the question asked
+  instead of to `account`, sometimes with high confidence. On all 120 real
+  tickets it was wrong on 32%.
+- **How it fails safely:** every answer is checked against the eight labels; a
+  ticket it cannot route after two re-prompts goes to a person; only the
+  routing fields are sent on, so an instruction hidden in a ticket cannot
+  change what reaches the helpdesk (15 guardrail tests pass).
+- **What would make us change our mind:** few-shot right on clearly more of
+  the 120 tickets than zero-shot (not one or two), or a new prompt version that
+  fixes the `other` errors; either is measured on the same test cases before it
+  replaces this one.

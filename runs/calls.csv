@@ -778,3 +778,4 @@ datetime,purpose,model,input_tokens,output_tokens,cost_usd,latency_ms,attempt,pa
 2026-11-09T12:28:25,chain_of_thought,openai/gpt-4o-mini,513,105,0.00013995,2432,1,True,stop
 2026-11-09T12:28:27,chain_of_thought,openai/gpt-4o-mini,513,105,0.00013995,2011,1,True,stop
 2026-11-09T12:28:28,chain_of_thought,openai/gpt-4o-mini,513,85,0.00012795,1385,1,True,stop
+2026-11-09T16:07:01,zero_shot,openai/gpt-4o-mini,413,20,0.00007395,1647,1,True,stop
