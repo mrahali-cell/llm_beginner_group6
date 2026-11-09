@@ -69,34 +69,112 @@ notebook, in a screenshot or in a chat message, and never a teammate's.
 
 ## Run it
 
-Our component is a **support-ticket classifier**: it reads one customer ticket
-and returns the team that should handle it (one of eight labels), so support
-operations can route tickets without reading each one by hand.
+### What it does, and for whom
+
+Our component is a **support-ticket classifier** for Albert's Marketplace: it
+reads one customer ticket and returns the team that should handle it (one of
+eight labels: billing, delivery, returns_refunds, account, seller, product,
+information, other). Its users are the **support operations team**, who today
+read and forward every ticket by hand; customers benefit through faster
+answers. It is deployed with the zero-shot prompt on `openai/gpt-4o-mini`
+(see [`docs/evaluation.md`](docs/evaluation.md)).
+
+### 1. Install
+
+Python 3.12 or later. From the repository folder:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env    # then put your own OpenRouter key in .env
+python -m venv .venv
 ```
 
-Route one ticket:
+Activate it. On Windows (PowerShell):
+
+```bash
+.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Then install the pinned packages and create your `.env`:
+
+```bash
+pip install -r requirements.txt
+```
+```bash
+cp .env.example .env
+```
+
+Open `.env` and put your own **OpenRouter** key (`sk-or-…`) after
+`OPENROUTER_API_KEY=`. An Anthropic key (`sk-ant-…`) will not work here: see
+"Your API key" above for why.
+
+### 2. Route one ticket
 
 ```bash
 python -c "from src.llm import route_ticket, to_send; print(to_send(route_ticket('My parcel is a week late, where is it?')))"
 ```
 
-Run the evaluation (about $0.03 for everything) and the tests:
+Expected output, something like:
+`{'label': 'delivery', 'confidence': 0.95, 'second_choice': None, 'needs_human': False}`
+
+### 3. Run the evaluation
+
+To see the results we published, without calling any model:
 
 ```bash
-python -m src.evaluate run          # three strategies on the 30 test cases -> runs/
-python -m src.evaluate judge        # the judge on every answer -> runs/
-python -m src.evaluate swap zero_shot chain_of_thought
-python -m src.evaluate calibrate    # the judge against evals/human_scores.csv
-python -m src.evaluate report       # the table and the Pareto front -> runs/summary.md
-pytest                              # scorer tests (no key needed) and guardrail tests (key needed)
+python -m src.evaluate report
 ```
 
-The report is [`docs/evaluation.md`](docs/evaluation.md).
+To run it all again (about $0.07, and it **overwrites** our results in `runs/`):
+
+```bash
+python -m src.evaluate run
+```
+```bash
+python -m src.evaluate judge
+```
+```bash
+python -m src.evaluate swap zero_shot chain_of_thought
+```
+```bash
+python -m src.evaluate calibrate
+```
+
+`run` routes the 30 test cases with each of the three strategies, `judge` has a
+second model score every answer, `swap` compares two strategies in both
+orders, and `calibrate` compares the judge with our own hand scores. The
+report is [`docs/evaluation.md`](docs/evaluation.md).
+
+### 4. Run the tests
+
+```bash
+python -m pytest
+```
+
+The scorer tests need no key. The 15 guardrail tests call the model (about
+$0.01) and are skipped, with a message, when no key is set.
+
+## How we used AI
+
+The course expects AI to be used and asks us to say how. This is ours.
+
+- **From L04 on, Soumaya worked with Claude (Anthropic), through Claude Code.**
+  Claude wrote most of the L04 code and text: `src/evaluate.py`, the changes
+  to `src/llm.py`, the few-shot and chain-of-thought prompts, the rubric and
+  judge prompt, the guardrail tests, the drafts of `docs/evaluation.md` and of
+  decision record 0004, and the defence material in `docs/defence/`. It also
+  ran the evaluations with Soumaya's key.
+- **What we did ourselves:** the choice of component and task (L01), the
+  decisions in every record, checking every test case (`checked_by`), the ten
+  hand scores that calibrate the judge, the choice of the strategy to deploy,
+  and the review of every pull request.
+- **What we know is not ours yet:** the failure groups in
+  `docs/evaluation.md` were drafted by Claude and are marked as such until a
+  member confirms them.
 
 ## Layout
 
