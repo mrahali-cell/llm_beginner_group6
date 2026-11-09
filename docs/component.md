@@ -32,7 +32,7 @@ human-checked ground truth to measure against. Full reasoning is in
 
 The **eight official labels** of the course data (`tickets-v1.0.0`). We adopted
 them so we can grade against the real golden set — see
-[`decisions/0004-adopt-official-labels.md`](decisions/0004-adopt-official-labels.md).
+[`decisions/0005-adopt-official-labels.md`](decisions/0005-adopt-official-labels.md).
 The canonical list also lives in the prompt (`prompts/route_eight.md`). One
 ticket gets exactly one label.
 

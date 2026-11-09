@@ -8,7 +8,7 @@ its 'ambiguous_with' second-acceptable label, exactly as the course does.
 
 It reports the error rate with its four facts, plus re-prompts, give-ups and
 cost. The 120 tickets use the eight official labels; our schema and prompt are
-aligned to them (decision record 0004), so predictions can be scored directly.
+aligned to them (decision record 0005), so predictions can be scored directly.
 
 HOW TO RUN (from the repo root, with your key in .env):
     pip install -r requirements.txt

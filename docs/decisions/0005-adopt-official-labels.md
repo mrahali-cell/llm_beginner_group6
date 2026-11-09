@@ -1,9 +1,11 @@
-# 0004: Adopt the course's eight official labels and the real golden set
+# 0005: Adopt the course's eight official labels and the real golden set
 
 - **Status:** accepted
 - **Date:** 2026-11-03
 - **Author:** Manel R.
 - **Lesson:** L03+ (groundwork for L04)
+- **Note:** written as 0004 on 2026-11-03 and renumbered 0005 at L04, because the
+  course requires `0004-evaluation.md` for the evaluation record. Content unchanged.
 
 ## Context
 
@@ -32,7 +34,7 @@ must match.
 **Adopt the eight official labels.** Concretely:
 
 - `src/schema.py` - `Label` is now the eight official slugs.
-- `prompts/route_eight.md` - a new prompt listing the eight categories with the
+- `prompts/route_eight.md` (renamed `prompts/route_zero_shot.md` at L04) - a new prompt listing the eight categories with the
   course's own definitions; `src/llm.py` now reads it.
 - `evals/run_golden.py` - downloads `tickets-v1.0.0` once and scores every
   ticket's prediction against its `gold_label` or `ambiguous_with`, reporting
