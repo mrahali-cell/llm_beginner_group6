@@ -1,11 +1,11 @@
 case_id,strategy,correct_route,useful_fallback,calibrated_confidence,grounded,on_task,human_overall,scored_by,note
-tc01,chain_of_thought,,,,,,,,
-tc05,chain_of_thought,,,,,,,,
-tc08,chain_of_thought,,,,,,,,
-tc10,chain_of_thought,,,,,,,,
-tc13,chain_of_thought,,,,,,,,
-tc17,chain_of_thought,,,,,,,,
-tc21,chain_of_thought,,,,,,,,
-tc24,chain_of_thought,,,,,,,,
-tc26,chain_of_thought,,,,,,,,
-tc30,chain_of_thought,,,,,,,,
+tc01,chain_of_thought,5,5,5,5,5,5.0,Soumaya Ataoui,
+tc05,chain_of_thought,5,5,5,5,5,5.0,Soumaya Ataoui,
+tc08,chain_of_thought,5,5,5,5,5,5.0,Soumaya Ataoui,
+tc10,chain_of_thought,5,5,5,5,5,5.0,Soumaya Ataoui,
+tc13,chain_of_thought,3,5,3,5,5,4.2,Soumaya Ataoui,label-based criteria rescored by the rubric rule (2026-11-09)
+tc17,chain_of_thought,1,1,1,5,5,2.6,Soumaya Ataoui,label-based criteria rescored by the rubric rule (2026-11-09)
+tc21,chain_of_thought,5,5,5,5,5,5.0,Soumaya Ataoui,
+tc24,chain_of_thought,1,1,1,5,5,2.6,Soumaya Ataoui,label-based criteria rescored by the rubric rule (2026-11-09)
+tc26,chain_of_thought,5,5,5,5,5,5.0,Soumaya Ataoui,
+tc30,chain_of_thought,1,5,3,5,5,3.8,Soumaya Ataoui,label-based criteria rescored by the rubric rule (2026-11-09)

@@ -60,7 +60,7 @@ One case is 1/30, about **3.3 points**.
 
 - **Model:** `anthropic/claude-haiku-5.5`, a different vendor and model from
   the component's `gpt-4o-mini`, so it never grades its own model's work. It
-  cost about $0.32 per 1,000 verdicts.
+  cost about $0.33 per 1,000 verdicts.
 - **A fault we found in our own harness:** on the first run the judge's output
   limit (400 tokens) cut off 168 of its calls (`finish_reason=length`), and the
   module correctly refused those truncated verdicts. We raised the limit to
@@ -69,9 +69,28 @@ One case is 1/30, about **3.3 points**.
   match on every case the scorer marks exact or wrong. The cases where they
   differ (zero-shot 4, few-shot 2, CoT 4) are all second-acceptable labels,
   which the rubric scores 3 on correct route: the judge follows the rubric.
-- **Calibration against us:** *(TO FILL: two members score the ten cases in
-  `evals/human_scores.csv`, then `python -m src.evaluate calibrate`.)* Until
-  then, the judge's scores are reported but not trusted on their own.
+- **Calibration against us** (`python -m src.evaluate calibrate`, 2026-11-09):
+  Soumaya scored the ten chain-of-thought answers in
+  [`evals/human_scores.csv`](../evals/human_scores.csv) with the rubric. The
+  judge is **within one point of her overall score on 9 of 10** and makes the
+  **same right/wrong call on 8 of 10**, which meets the bar set in decision
+  0004 (8 of 10).
+  - **How the scores were made, honestly.** One member scored, not two. In her
+    first pass she gave 5 on every criterion to four answers whose label was
+    wrong or only second-acceptable (tc13, tc17, tc24, tc30); agreement was
+    then 4 of 9. She rescored the label-based criteria (correct route,
+    fallback, confidence) of those four by the rubric's own rule, and by then
+    the judge's correct-route scores had been seen in our working notes. On
+    those three criteria the rubric is a mechanical rule, so agreement there is
+    partly by construction; the two judgement criteria (grounded, on task) were
+    not changed.
+  - **The two disagreements.** tc13 (human 4.2, judge 3.6) falls either side
+    of the right/wrong line. tc26 (human 5.0, judge 2.2): Soumaya reads the
+    ticket as a delivery question and disagrees with the course's `account`
+    label (see "Failure modes"), so she scored the `delivery` answer as right.
+    It is the label, not the judge, that the two disagree on.
+  - **What this does not show:** the judge's agreement with a second person.
+    A score from Manel on the same ten would make it stronger.
 - **The swap.** Every pair was judged in both orders, and a preference counts
   only if it survives. Zero-shot vs few-shot: 3 cases differ, every preference
   survived (few-shot 2, zero-shot 1). Zero-shot vs CoT: 30 pairs, 1 decided by
@@ -98,9 +117,20 @@ more go wrong only under chain-of-thought.
 | **The scorer itself** | none in exact match | No case was scored wrong because of spelling or format: every answer was a valid label, and the normalisation is tested in `tests/test_evaluate.py`. The judge's truncation (above) was a scorer fault, found and fixed before any figure was reported. |
 | **Retrieval** | — | None: the component retrieves nothing (decision 0003). |
 
-*These groupings were drafted from the outputs and reasoning in
-`runs/results_*.csv`. Each member should read the wrong cases and confirm or
-regroup them.*
+*These groupings were drafted with AI (Claude) from the outputs and reasoning
+in `runs/results_*.csv`. They have not yet been confirmed by a member: until
+they are, read them as a draft.*
+
+**Disagreements found while checking the cases.** Checking tc11–tc30,
+Soumaya disagreed with the course's label on two cases: **tc18** (she would
+route it to `product`: "he is asking about the product consistency", where the
+course says `other`, or `returns_refunds`) and **tc26** (`delivery`: "it's about
+delivery time", where the course says `account`, because a child is using a
+parent's account). The group keeps the course's labels and will ask the
+teacher at session 5; both stay without `checked_by` until a member who agrees
+with them checks them.
+tc26 is then a test-case question as much as a prompt one: the component's
+`delivery` matches a member's reading.
 
 **What we would change next:** say in the definitions that `other` covers
 products outside beauty, comments on reviews, site feedback, objections to
@@ -127,7 +157,7 @@ their own prices (gpt-4o-mini: $0.15 / $0.60 per million).
 | Zero-shot | **$0.092** | on average 515 input and 25 output tokens per ticket |
 | Few-shot | $0.159 | the eight examples bring input to 963 tokens; output stays at 25 |
 | Chain-of-thought | $0.152 | 625 input and 97 output tokens: the reasoning is output, at 4 times the input price |
-| The judge (claude-haiku-5.5) | about $0.32 per 1,000 verdicts | evaluation only, not part of the component |
+| The judge (claude-haiku-5.5) | about $0.33 per 1,000 verdicts | evaluation only, not part of the component |
 
 The whole evaluation on 2026-11-09 cost **$0.146** (`runs/calls.csv`), two
 thirds of it the judge, including the run lost to truncation.

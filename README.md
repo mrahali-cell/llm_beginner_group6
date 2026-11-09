@@ -18,7 +18,7 @@ an evaluation report, prompt-injection guardrails and a cost per 1,000 calls.
 | Name | GitHub | Role |
 | --- | --- | --- |
 | Manel R. | mrahali-cell | Prompts & evaluation |
-| Soumaya Ataoui | TBD | API & structured outputs |
+| Soumaya Ataoui | satoui-star | API & structured outputs |
 
 ## How this repo grows
 
@@ -58,6 +58,11 @@ notebook, in a screenshot or in a chat message, and never a teammate's.
   variable names from `.env.example` (`OPENROUTER_API_KEY`).
 - The code reads it from the environment: `src/llm.py` creates the client with
   no key written in the code.
+- **Why only an OpenRouter key.** The course accepts two kinds of key: Anthropic
+  (`sk-ant-…`) or OpenRouter (`sk-or-…`). Our component calls
+  `openai/gpt-4o-mini` and the judge calls `anthropic/claude-haiku-5.5`, both
+  through OpenRouter's OpenAI-compatible API, so it needs an **OpenRouter**
+  key. An Anthropic key reaches Claude models only and will not run it.
 - **If a key reaches GitHub, even for a minute, tell the school coordinator at
   once** so it can be revoked. Deleting the commit does not help: the key has
   already been copied.
