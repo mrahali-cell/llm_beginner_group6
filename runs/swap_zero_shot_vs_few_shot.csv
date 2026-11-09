@@ -1,0 +1,4 @@
+case_id,a,b,a_first,b_first,verdict
+tc25,zero_shot,few_shot,B,A,few_shot
+tc29,zero_shot,few_shot,B,A,few_shot
+tc30,zero_shot,few_shot,A,B,zero_shot

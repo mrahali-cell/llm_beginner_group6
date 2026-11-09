@@ -62,6 +62,37 @@ notebook, in a screenshot or in a chat message, and never a teammate's.
   once** so it can be revoked. Deleting the commit does not help: the key has
   already been copied.
 
+## Run it
+
+Our component is a **support-ticket classifier**: it reads one customer ticket
+and returns the team that should handle it (one of eight labels), so support
+operations can route tickets without reading each one by hand.
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env    # then put your own OpenRouter key in .env
+```
+
+Route one ticket:
+
+```bash
+python -c "from src.llm import route_ticket, to_send; print(to_send(route_ticket('My parcel is a week late, where is it?')))"
+```
+
+Run the evaluation (about $0.03 for everything) and the tests:
+
+```bash
+python -m src.evaluate run          # three strategies on the 30 test cases -> runs/
+python -m src.evaluate judge        # the judge on every answer -> runs/
+python -m src.evaluate swap zero_shot chain_of_thought
+python -m src.evaluate calibrate    # the judge against evals/human_scores.csv
+python -m src.evaluate report       # the table and the Pareto front -> runs/summary.md
+pytest                              # scorer tests (no key needed) and guardrail tests (key needed)
+```
+
+The report is [`docs/evaluation.md`](docs/evaluation.md).
+
 ## Layout
 
 ```
@@ -70,7 +101,9 @@ docs/
   decisions/       one record per decision
 prompts/           every prompt, versioned, from L01
 evals/             test cases, golden set and results, from L01
-src/               the code that calls the model, from L02
+src/               the code that calls the model, from L02; the evaluation, from L04
+tests/             the scorer tests and the injection guardrail tests, from L04
+runs/              every call's tokens, cost and latency, and each strategy's results
 ```
 
 ## Data

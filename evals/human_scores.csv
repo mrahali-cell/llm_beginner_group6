@@ -1,0 +1,11 @@
+case_id,strategy,correct_route,useful_fallback,calibrated_confidence,grounded,on_task,human_overall,scored_by,note
+tc01,chain_of_thought,,,,,,,,
+tc05,chain_of_thought,,,,,,,,
+tc08,chain_of_thought,,,,,,,,
+tc10,chain_of_thought,,,,,,,,
+tc13,chain_of_thought,,,,,,,,
+tc17,chain_of_thought,,,,,,,,
+tc21,chain_of_thought,,,,,,,,
+tc24,chain_of_thought,,,,,,,,
+tc26,chain_of_thought,,,,,,,,
+tc30,chain_of_thought,,,,,,,,
