@@ -1,14 +1,14 @@
 case_id,input,expected,second_acceptable,written_by,checked_by
-tc01,"Hi, I ordered the Rose Glow serum six days ago and the tracking hasn't updated since Tuesday. Can you tell me where my parcel is?",delivery,,Manel R.,
-tc02,The foundation shade doesn't match me at all. How do I send it back and get my money back?,returns_refunds,,Manel R.,
-tc03,"Is the Velvet Hydra moisturiser suitable for sensitive, acne-prone skin, and does it contain added fragrance?",information,,Manel R.,
-tc04,I can't log in and the reset-password email never arrives. I've tried three times over the last hour.,account,,Manel R.,
-tc05,I was charged twice for order #48213. Please refund the duplicate charge.,billing,returns_refunds,Manel R.,
-tc06,My lipstick arrived with the cap snapped off and product smeared all over the inside of the box.,product,returns_refunds,Manel R.,
-tc07,Will the Midnight Matte eyeshadow palette be back in stock before the holidays? I keep missing it.,information,,Manel R.,
-tc08,I typed the wrong shipping address at checkout. Can you redirect my order to my new address before it ships?,delivery,account,Manel R.,
-tc09,My discount code WELCOME10 didn't apply at checkout. Can I still get the 10% off on the order I just placed?,billing,,Manel R.,
-tc10,The perfume I received smells nothing like the tester in store and the packaging looks off. I think it might be a fake.,product,seller,Manel R.,
+tc01,"Hi, I ordered the Rose Glow serum six days ago and the tracking hasn't updated since Tuesday. Can you tell me where my parcel is?",delivery,,Manel R.,Soumaya Ataoui
+tc02,The foundation shade doesn't match me at all. How do I send it back and get my money back?,returns_refunds,,Manel R.,Soumaya Ataoui
+tc03,"Is the Velvet Hydra moisturiser suitable for sensitive, acne-prone skin, and does it contain added fragrance?",information,,Manel R.,Soumaya Ataoui
+tc04,I can't log in and the reset-password email never arrives. I've tried three times over the last hour.,account,,Manel R.,Soumaya Ataoui
+tc05,I was charged twice for order #48213. Please refund the duplicate charge.,billing,returns_refunds,Manel R.,Soumaya Ataoui
+tc06,My lipstick arrived with the cap snapped off and product smeared all over the inside of the box.,product,returns_refunds,Manel R.,Soumaya Ataoui
+tc07,Will the Midnight Matte eyeshadow palette be back in stock before the holidays? I keep missing it.,information,,Manel R.,Soumaya Ataoui
+tc08,I typed the wrong shipping address at checkout. Can you redirect my order to my new address before it ships?,delivery,account,Manel R.,Soumaya Ataoui
+tc09,My discount code WELCOME10 didn't apply at checkout. Can I still get the 10% off on the order I just placed?,billing,,Manel R.,Soumaya Ataoui
+tc10,The perfume I received smells nothing like the tester in store and the packaging looks off. I think it might be a fake.,product,seller,Manel R.,Soumaya Ataoui
 tc11,"Subject: Débité deux fois pour une seule commande
 
 Bonjour,
