@@ -126,9 +126,9 @@ Soumaya disagreed with the course's label on two cases: **tc18** (she would
 route it to `product`: "he is asking about the product consistency", where the
 course says `other`, or `returns_refunds`) and **tc26** (`delivery`: "it's about
 delivery time", where the course says `account`, because a child is using a
-parent's account). The group keeps the course's labels and will ask the
-teacher at session 5; both stay without `checked_by` until a member who agrees
-with them checks them.
+parent's account). The group keeps the course's labels: Manel read both
+and agrees with them, so she checked them. We will still ask the teacher about
+tc26 at session 5, since two members read it differently.
 tc26 is then a test-case question as much as a prompt one: the component's
 `delivery` matches a member's reading.
 
