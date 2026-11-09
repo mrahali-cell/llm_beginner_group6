@@ -48,8 +48,14 @@ Exact match on the label is the headline score; `claude-haiku-5.5` judges the
 five rubric criteria, calibrated on ten cases two of us scored by hand, and
 compares strategies only in both orders.
 
-**Strategy deployed:** *(TO FILL from `docs/evaluation.md`: the strategy on the
-front that we choose, and the numbers it rests on.)*
+**Strategy deployed: zero-shot, `openai/gpt-4o-mini`.** On 2026-11-09 it got
+21/30 right (few-shot 21, chain-of-thought 18) at $0.092 per 1,000 calls
+(few-shot $0.159, CoT $0.152) and a 1.3 s median (CoT 3.5 s): the only strategy
+on the Pareto front. Full figures in `docs/evaluation.md`.
+
+The judge's pairwise preference was *not* used to choose: on the 23 pairs where
+both strategies gave the same label, it still preferred the answer with
+reasoning 19 times.
 
 ## Consequences
 
