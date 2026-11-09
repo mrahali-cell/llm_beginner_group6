@@ -1,4 +1,6 @@
 # Install with:  pip install -r requirements.txt
-openai>=1.40
-pydantic>=2.5
-python-dotenv>=1.0
+# Pinned to the versions the L04 evaluation ran with (pattern 3: versions pinned).
+openai==3.46.0
+pydantic==2.14.1
+python-dotenv==1.2.4
+pytest==9.2.0
