@@ -1,5 +1,5 @@
 <!--
-Prompt:    route_eight
+Prompt:    route_zero_shot (was route_eight; renamed at L04, text unchanged)
 Strategy:  zero-shot classification, structured JSON output
 Version:   v1
 Lesson:    L03+ (realigned to the official eight-label taxonomy, tickets-v1.0.0)
