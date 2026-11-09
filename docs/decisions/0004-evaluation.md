@@ -1,8 +1,8 @@
-# 0004: Score labels by exact match, check them with a Haiku 5.5 judge, and choose the strategy on the Pareto front
+# 0004: Score labels by exact match, check them with a Haiku 5.5 judge, and deploy zero-shot
 
-- **Status:** proposed (the strategy is chosen once the run is in)
+- **Status:** accepted
 - **Date:** 2026-11-09
-- **Author:** Soumaya Ataoui
+- **Author:** Soumaya Ataoui (written with AI assistance, Claude, from the group's results)
 - **Lesson:** L04
 
 ## Context
@@ -28,42 +28,82 @@ strategy to deploy.
 | Option | For | Against |
 |---|---|---|
 | gpt-4o-mini (the component's own model) | Cheapest to set up | Grades its own model's work: self-preference |
-| **anthropic/claude-haiku-5.5** | A different vendor and model; $0.10 / $0.50 per million tokens, so judging every answer costs about a cent | A small model: it must be calibrated before we trust it |
+| **anthropic/claude-haiku-5.5** | A different vendor and model; $0.10 / $0.50 per million tokens | A small model: it must be calibrated before we trust it |
 | anthropic/claude-sonnet-5.5 | Stronger | 20 times the price; kept as a control if Haiku's agreement with us is poor |
+
+**Strategy**
+
+| Option | Right / 30 | Cost per 1,000 calls | Median latency |
+|---|---|---|---|
+| **Zero-shot** | 21 | $0.092 | 1.3 s |
+| Few-shot | 21 | $0.159 | 1.4 s |
+| Chain-of-thought | 18 | $0.152 | 3.5 s |
+
+`openai/gpt-4o-mini`, temperature 0, `evals/test_cases.csv`, 2026-11-09.
 
 ## Criteria
 
-- **Scorer:** decides right/wrong without a model wherever it can; the judge
-  only scores what a field check cannot.
-- **Judge:** not the component's model; agreement with our ten hand-scored
-  cases (`python -m src.evaluate calibrate`); a preference counts only if it
-  survives the swap.
-- **Strategy:** right answers out of 30, cost per 1,000 calls, median and
-  p90 latency; choose on the Pareto front, and treat any difference of one or
-  two cases (3-7 points) as noise.
+- **Scorer:** decide right or wrong without a model wherever possible; use the
+  judge only for what a label check cannot see.
+- **Judge:** not the component's own model; agrees with a person on at least
+  8 of 10 hand-scored cases; a preference counts only if it survives the swap.
+- **Strategy:** right answers, cost per 1,000 calls and latency together, on
+  the Pareto front; a difference of one or two cases (3 to 7 points) is noise
+  on 30 cases.
 
 ## Decision
 
-Exact match on the label is the headline score; `claude-haiku-5.5` judges the
-five rubric criteria, calibrated on ten cases two of us scored by hand, and
-compares strategies only in both orders.
+**1. Why we score the label without a model.** Our component returns one of
+eight labels, so a right answer is simply the expected label (or the second
+acceptable one). Exact match decides that for free, the same way every time,
+and with no bias. What it cannot see is everything around the label: whether
+the fallback team is useful, whether the confidence is honest, whether the
+reasoning comes from the ticket. That is the only thing we ask the judge.
 
-**Strategy deployed: zero-shot, `openai/gpt-4o-mini`.** On 2026-11-09 it got
-21/30 right (few-shot 21, chain-of-thought 18) at $0.092 per 1,000 calls
-(few-shot $0.159, CoT $0.152) and a 1.3 s median (CoT 3.5 s): the only strategy
-on the Pareto front. Full figures in `docs/evaluation.md`.
+**2. Why the judge is a different model.** A model grading its own answers
+tends to prefer them, so the judge must not be gpt-4o-mini. We chose
+`claude-haiku-5.5`: another vendor, and cheap enough to grade every answer
+(about $0.33 per 1,000 verdicts). Because it is a small model, we only trusted
+it after calibration: on the ten answers Soumaya scored by hand, it was within
+one point of her on 9 of 10 and made the same right/wrong call on 8 of 10.
+That meets our bar of 8, so we did not need Sonnet 5.5.
 
-The judge's pairwise preference was *not* used to choose: on the 23 pairs where
-both strategies gave the same label, it still preferred the answer with
-reasoning 19 times.
+**3. What the swap showed.** We judged every pair of answers twice, once in
+each order, and counted a preference only when it held both times. Only one of
+30 pairs was decided by position. But the swap revealed a bias it cannot
+remove: when two answers had the same label, the judge still preferred the one
+with reasoning 19 times out of 23. When the labels differed, it chose the right
+one 7 times out of 7. So the judge prefers longer answers, and we did not use
+its pairwise preference to choose the strategy.
+
+**4. Why zero-shot rather than few-shot.** Both got 21 of 30 right. Few-shot
+had 2 more on the expected label alone, but two cases are 6.7 points, which 30
+cases cannot tell apart from chance. Few-shot costs 1.7 times as much ($0.159
+against $0.092 per 1,000 calls), because its eight examples almost double the
+input tokens. Zero-shot is the only strategy that no other beats on right
+answers, cost and latency at once, so **we deploy zero-shot with
+`openai/gpt-4o-mini`**. Chain-of-thought was 2.6 times slower and got 3 fewer
+right.
+
+## What would change our mind
+
+- **Few-shot pulls ahead on more cases.** If, on all 120 golden tickets,
+  few-shot is right on clearly more tickets than zero-shot (well beyond one or
+  two cases), the extra $0.07 per 1,000 calls is worth paying.
+- **A better prompt fixes our main failure.** Most errors are tickets the
+  course routes to `other` (products outside beauty, review comments, spam).
+  A new prompt version that defines `other` and the account-holder case is the
+  next thing to measure, against the same 30 cases.
+- **The judge loses our trust.** If a second member's hand scores agree with
+  it on fewer than 8 of 10, we report exact match alone and rerun the judge
+  with Sonnet 5.5.
 
 ## Consequences
 
 - **Easier:** the label score is free and repeatable, so a prompt change can be
   measured on the 30 cases before it is merged.
-- **Harder:** the judge's numbers are only as good as its calibration; if it
-  agrees with us on fewer than 8 of 10 cases, we report exact match alone and
-  rerun the judge with Sonnet 5.5.
-- **Watch:** prices change (`src/llm.PRICES`, checked 2026-11-09), and the 30
-  cases over-represent hard tickets, so the error rate is not the error rate on
-  an ordinary day.
+- **Harder:** the judge was calibrated by one member only; its agreement with
+  a second person is not measured yet.
+- **Watch:** prices change (`src/llm.PRICES`, checked 2026-11-09). The 30
+  cases give 30% errors and the full 120 gave 32% with the same prompt, but 20
+  of the 30 come from those 120, so the two figures are not independent.
