@@ -45,7 +45,7 @@ RUNS = REPO / "runs"
 # The judge is a different model from the component's (openai/gpt-4o-mini), so it
 # never grades its own model's work. Cheap enough to grade every answer.
 JUDGE_MODEL = "anthropic/claude-haiku-5.5"
-JUDGE_MAX_TOKENS = 400
+JUDGE_MAX_TOKENS = 1500  # 400 cut off over half the verdicts (finish_reason=length) on 2026-11-09
 RIGHT_BY_JUDGE = 4.0  # mean of the five criteria at or above this = right
 
 RESULT_FIELDS = [
