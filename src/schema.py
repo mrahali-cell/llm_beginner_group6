@@ -12,14 +12,17 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, field_validator, model_validator
 
-# The six routing categories. A Literal means any other string fails validation.
+# The eight official routing categories from the course data (tickets-v1.0.0).
+# A Literal means any other string fails validation.
 Label = Literal[
-    "order_status",
+    "billing",
+    "delivery",
     "returns_refunds",
-    "product_info",
-    "account_access",
-    "payment_billing",
-    "complaint",
+    "account",
+    "seller",
+    "product",
+    "information",
+    "other",
 ]
 
 # Below this confidence, the model must offer a fallback category.
