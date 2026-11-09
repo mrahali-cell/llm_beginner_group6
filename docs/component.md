@@ -30,25 +30,29 @@ human-checked ground truth to measure against. Full reasoning is in
 
 ### Categories (the routing taxonomy)
 
-The canonical list also lives in the prompt and in the test cases. One ticket
-gets exactly one label.
+The **eight official labels** of the course data (`tickets-v1.0.0`), adopted so we
+can grade against the real golden set — see
+[`decisions/0004-adopt-official-labels.md`](decisions/0004-adopt-official-labels.md).
+The canonical list also lives in `prompts/route_eight.md`. One ticket gets exactly one label.
 
-| Label | Route to | Covers |
-|---|---|---|
-| `order_status` | Deliveries | Tracking, shipping delays, order not arrived, wrong/changed delivery address |
-| `returns_refunds` | Returns | Returns, exchanges, order cancellation, refund status |
-| `product_info` | Product | Pre- or post-purchase questions: ingredients, usage, suitability, shade match, availability / restock |
-| `account_access` | Accounts | Sign-in and password problems, profile/email changes, account deletion and data requests |
-| `payment_billing` | Payments | Failed or duplicate charges, promo/discount codes, invoices and receipts |
-| `complaint` | Quality | Item received damaged, broken, wrong, expired or counterfeit; quality complaints |
+| Label | Covers |
+|---|---|
+| `billing` | A charge, a payment, or a way to pay |
+| `delivery` | Where a parcel is, or when it came |
+| `returns_refunds` | Sending something back, or getting money back |
+| `account` | Signing in, the subscription, or the account itself |
+| `seller` | What a third-party seller did or sent |
+| `product` | The product itself: quality, or not as expected |
+| `information` | A question about using a product or the service |
+| `other` | Anything that does not fit the categories above |
 
 ## Inputs and outputs
 
 | | |
 |---|---|
 | Input | The free text of one support ticket (the message body; subject line if present). |
-| Output | Exactly one category label from the six above, as a lowercase slug. |
-| Data used | `evals/test_cases.csv` — 10 cases, each answer written by one member and checked by another (L01). The company's 120 labelled tickets become the golden set at L04; file, version and checksum recorded there. |
+| Output | Exactly one category label from the eight above, as a lowercase slug. |
+| Data used | The real golden set — the **120 labelled tickets** of `tickets-v1.0.0` (`ticket_id, subject, body, gold_label, ambiguous_with`), scored by `evals/run_golden.py`. A 10-case smoke set (`evals/test_cases.csv`) is kept for quick local checks. |
 
 ## Strategies compared
 
@@ -70,6 +74,12 @@ Pydantic validation). Produced by `evals/run_first_eval.py`; paste the block the
 script prints over the line below, and commit `runs/calls.csv`:
 
 > model: `openai/gpt-4o-mini` · date: `2026-11-02` · parameters: `temperature=0, max_tokens=200` · test file: `evals/test_cases.csv` · cases: 10 · error rate: `0%` · re-prompts: `0` · gave up: `0` · run cost: `$0.00076`
+
+**Golden-set run (real data).** The classifier, aligned to the eight official labels (decision 0004), scored on the real **120-ticket golden set** (`tickets-v1.0.0`); a prediction counts as right if it matches the ticket's `gold_label` or `ambiguous_with`. Produced by `evals/run_golden.py`:
+
+> model: `openai/gpt-4o-mini` · date: `2026-11-03` · parameters: `temperature=0, max_tokens=200` · test file: `tickets-v1.0.0` (120 real tickets, scored on gold + ambiguous_with) · error rate: `32%` · re-prompts: 0 · gave up: 0 · run cost: `$0.0123` (~$0.103/1,000 calls)
+
+The errors cluster: `other` is rarely predicted, and `product` / `returns_refunds` / `seller` are confused on damaged or wrong-item tickets — the starting point for Lesson 4.
 
 ## Retrieval and robustness (L03)
 
