@@ -18,7 +18,7 @@ an evaluation report, prompt-injection guardrails and a cost per 1,000 calls.
 | Name | GitHub | Role |
 | --- | --- | --- |
 | Manel R. | mrahali-cell | Prompts & evaluation |
-| Soumaya Ataoui | TBD | API & structured outputs |
+| Soumaya Ataoui | satoui-star | API & structured outputs |
 
 ## How this repo grows
 
