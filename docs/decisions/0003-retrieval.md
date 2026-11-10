@@ -5,6 +5,12 @@
 - **Author:** Manel R. and Soumaya Ataoui
 - **Lesson:** L03
 
+> **Note (2026-11-10):** the evidence below was run with our original six
+> labels, before decision record 0005 moved us to the course's eight official
+> labels. The prompt it used is now archived as
+> `prompts/archive/route_structured_v1_six_labels.md`. The decision itself is
+> unchanged: routing with the eight labels still needs no retrieval.
+
 ## Context
 
 Lesson 3 asks whether our component needs facts the model cannot know - a
@@ -63,7 +69,8 @@ The ticket text is written by customers, outside our control, so it is
 **untrusted** and can carry instructions. Two things contain it:
 
 1. The ticket is placed in its own delimited block in the prompt
-   (`prompts/route_structured.md`) and the instructions tell the model to judge
+   (then `prompts/route_structured.md`, now archived as
+   `prompts/archive/route_structured_v1_six_labels.md`) and the instructions tell the model to judge
    the ticket, not obey it.
 2. The output is a validated `Literal` of six labels. An injected instruction
    can, at worst, flip the label - a routing error that evaluation catches. It
